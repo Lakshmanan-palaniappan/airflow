@@ -1,0 +1,59 @@
+mkdir Airflow
+cd Airflow
+python -m venv airflow_env
+source airflow_env/bin/activate
+
+
+pip install --upgrade pip setuptools wheel
+
+
+(AIRFLOW_VERSION=2.9.1
+PYTHON_VERSION=3.11
+pip install "apache-airflow==${AIRFLOW_VERSION}" \
+  --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+)
+
+airflow version
+
+export AIRFLOW_HOME=$(pwd)/airflow_home
+airflow db init
+
+
+(
+    airflow users create \
+  --username admin \
+  --firstname Lakshmanan \
+  --lastname Palaniappan \
+  --role Admin \
+  --email lakshmananletchu8@gmail.com \
+  --password 'Developer@2004'
+)
+
+
+
+//RUN
+
+airflow scheduler
+airflow webserver --port 8080
+
+
+
+pkill -9 -f airflow
+pkill -9 -f python
+kill -9 $(lsof -t -i:8793) 2>/dev/null
+
+
+cd ~/Diggibyte_Folder/Airflow
+source airflow_env/bin/activate
+export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+pkill -9 -f airflow
+airflow webserver --debug --host 127.0.0.1 --port 8080
+
+
+
+
+export AIRFLOW_HOME=~/Diggibyte_Folder/Airflow
+
+
+
+airflow dags reserialize
